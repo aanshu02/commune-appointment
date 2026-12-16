@@ -6,6 +6,32 @@ Runs free on GitHub Actions. Your details stay in your own repo's secrets.
 Tested only for the activity "Migratie - NIET-EU nationaliteit inschrijving".
 Other activities may have a different step 3 page and can fail. Test with BOOK=0 first.
 
+## Disclaimer: read this first
+
+**This is an unofficial hobby tool. It is not made, approved or supported by Stad Mechelen.**
+It is shared as is, with no warranty (see LICENSE). **You run it at your own risk and on your own account.**
+
+- **You are responsible for your use.** The author does not run, host, monitor or see anyone else's copy.
+  Each copy runs in your own GitHub account with your own details.
+  The author is not responsible or liable for anything that happens through your copy. That includes wrong, missed or duplicate bookings,
+  a blocked IP address or account, a complaint, claim or fine from Stad Mechelen or anyone else, and any loss or damage.
+  If the city or any other party contacts you about your use, that is between you and them.
+- **What the city's terms say.** I read the Privacy and terms page of Stad Mechelen (https://www.mechelen.be/privacy-gebruiksvoorwaarden) on 16 December 2026.
+  It does not mention automated use, and it does not allow it either. It says the city can change or stop its site and tools at any time,
+  that the city accepts no liability for damage from using them, and that Belgian law applies, with only the courts of the Mechelen district competent.
+  The terms can change, so read them yourself. If the city says automated use is not allowed, stop using this tool.
+- **Belgian and EU rules.** This is not legal advice, and I have not checked it with a lawyer. Rules you should know about:
+  the EU data protection rules (GDPR) and the Belgian law that applies them, and Belgian criminal law on unauthorised access to
+  and disruption of computer systems. Check what applies to you.
+- **Use it fairly.**
+  - Use only your own details, or those of a person who clearly asked you to book for them. Do not collect other people's data.
+  - Book only appointments you need. Cancel the ones you no longer need, so other residents can use the slot.
+  - Do not run it more often than every 5 to 10 minutes. Do not run several copies for the same person. One watcher per person.
+  - Do not try to get around limits, captchas or blocks. If the site blocks you or asks you to stop, stop.
+  - Never share your secrets, tokens or app passwords with anyone, and never post them in an issue or a chat.
+- **No guarantee it works.** The city can change its site at any time and the tool can then fail or book the wrong thing.
+  Always check the PDFs and your e-mail, and keep checking the official site for your appointment.
+
 ## Setup (10 minutes)
 
 1. Make a **private** copy of this repo in your own GitHub account.
