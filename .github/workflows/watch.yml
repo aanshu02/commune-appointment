@@ -1,0 +1,59 @@
+name: mechelen-watch
+on:
+  # No schedule on purpose: GitHub's own cron is unreliable. Trigger this from cron-job.org (see README).
+  workflow_dispatch:
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright && playwright install --with-deps chromium
+      - name: Check slots
+        id: watch
+        env:
+          FIRST_NAME: ${{ secrets.FIRST_NAME }}
+          LAST_NAME: ${{ secrets.LAST_NAME }}
+          EMAIL: ${{ secrets.EMAIL }}
+          DOB: ${{ secrets.DOB }}
+          PHONE: ${{ secrets.PHONE }}
+          NATIONAL_NUMBER: ${{ secrets.NATIONAL_NUMBER }}
+          MOBILE: ${{ secrets.MOBILE }}
+          BOOK: ${{ vars.BOOK }}
+          ACTIVITY: ${{ vars.ACTIVITY }}
+          TARGET_MONTH: ${{ vars.TARGET_MONTH }}
+          TARGET_YEAR: ${{ vars.TARGET_YEAR }}
+          TIME_FROM: ${{ vars.TIME_FROM }}
+          TIME_TO: ${{ vars.TIME_TO }}
+        run: |
+          set +e
+          python watch.py
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: booking-pdfs
+          path: out/
+          if-no-files-found: ignore
+      - name: Mail result
+        if: always() && (steps.watch.outputs.code != '0' || vars.NOTIFY_ALL == '1')
+        continue-on-error: true
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.MAIL_USER }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          to: ${{ secrets.MAIL_TO }}
+          from: Mechelen watch <${{ secrets.MAIL_USER }}>
+          subject: "Mechelen appointment: ${{ steps.watch.outputs.code == '0' && 'no open slot' || steps.watch.outputs.code == '11' && 'BOOKED' || steps.watch.outputs.code == '12' && 'booking unclear, check mail' || steps.watch.outputs.code == '10' && 'slot open, not booked' || 'script error' }}"
+          body: "Run and PDFs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          attachments: out/*.pdf
+      - name: Fail on error or slot
+        if: steps.watch.outputs.code != '0'
+        run: exit ${{ steps.watch.outputs.code }}
