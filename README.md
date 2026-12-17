@@ -86,7 +86,8 @@ The city also sends its own confirmation to the e-mail address you give as `EMAI
 
 ## Good to know
 
-- After a booking, set `BOOK` to `0`, or it keeps booking more.
+- One booking only (v2): after a BOOKED or "booking unclear" result, the workflow disables itself, so it cannot book a second appointment. The mail for that run still goes out. To search again, open the Actions tab, pick the workflow and click Enable workflow.
+- The cron-job.org job keeps calling a disabled workflow and gets an error. Pause that job too, or ignore it.
 - Every run saves a PDF and a screenshot of each screen as the artifact `booking-pdfs`.
 - Free private repos get 2,000 Actions minutes a month. A run costs 1 to 2. Do not run every minute all day.
 - Booking bots can load the city system. Use one watcher per person and keep the interval sensible.
