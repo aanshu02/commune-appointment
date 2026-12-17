@@ -3,6 +3,10 @@ on:
   # No schedule on purpose: GitHub's own cron is unreliable. Trigger this from cron-job.org (see README).
   workflow_dispatch:
 
+permissions:
+  contents: read
+  actions: write   # lets the job disable itself after a booking
+
 jobs:
   watch:
     runs-on: ubuntu-latest
@@ -33,6 +37,15 @@ jobs:
           set +e
           python watch.py
           echo "code=$?" >> "$GITHUB_OUTPUT"
+      # v2: after one booking (11) or an unclear booking (12), switch this workflow off
+      # so it can never book a second appointment. Re-enable it in the Actions tab if you want more.
+      - name: Stop after first booking
+        if: steps.watch.outputs.code == '11' || steps.watch.outputs.code == '12'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow disable watch.yml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
